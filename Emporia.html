@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Emporia Online Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            color: black;
+            background-color: #f8f8f8;
+        }
+
+        /* Menu Bar */
+        .menu-bar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            background-color: white;
+            padding: 10px 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+        }
+
+        .menu-bar ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 20px;
+        }
+
+        .menu-bar ul li a {
+            color: #333;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .menu-bar ul li a:hover {
+            color: #007bff;
+        }
+
+        /* Banner Section */
+        .banner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-top: 80px;
+            /* Add spacing below menu */
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .banner h1 {
+            font-size: 36px;
+        }
+
+        /* Category Text */
+        .category {
+            font-size: 120%;
+            font-style: italic;
+            font-weight: bold;
+            margin: 30px 0 10px 20px;
+        }
+
+        .links {
+            margin-left: 20px;
+            margin-bottom: 30px;
+        }
+
+        .links a {
+            display: block;
+            font-size: 16px;
+            color: black;
+            text-decoration: none;
+            margin: 5px 0;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+            color: #007bff;
+        }
+
+        /* Featured Products */
+        .products-section {
+            padding: 20px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .product-card h4 {
+            margin: 10px 0 5px;
+            font-size: 16px;
+        }
+
+        .product-card p {
+            margin: 0;
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background: #007bff;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .newsletter input[type="email"] {
+            padding: 10px;
+            width: 250px;
+            border: none;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+
+        .newsletter button {
+            padding: 10px 20px;
+            border: none;
+            background: #0056b3;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .newsletter button:hover {
+            background: #004080;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        footer a {
+            color: #ccc;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        @media screen and (max-width: 600px) {
+            .menu-bar ul {
+                flex-direction: column;
+                align-items: flex-end;
+            }
+
+            .newsletter input[type="email"] {
+                width: 100%;
+                margin: 10px 0;
+            }
+
+            .newsletter button {
+                width: 100%;
+            }
+        }
+
+        /* Floating Sidebar */
+        .floating-sidebar {
+            position: fixed;
+            top: 100px;
+            right: 0;
+            width: 250px;
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            box-shadow: -2px 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px;
+            z-index: 1000;
+            display: none;
+            border-radius: 8px 0 0 8px;
+        }
+
+        .floating-sidebar .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .floating-sidebar a {
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .floating-sidebar a:hover {
+            text-decoration: underline;
+        }
+
+        /* Floating Chat Button */
+        .floating-button {
+            position: fixed;
+            top: 100px;
+            right: 10px;
+            background-color: #007bff;
+            color: white;
+            padding: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 999;
+            font-size: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Menu Bar -->
+    <nav class="menu-bar">
+        <ul>
+            <li><a href="#"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+            <li><a href="#"><i class="fas fa-user-plus"></i> Create Account</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Banner -->
+    <div class="banner">
+        <div>
+            <h1>Welcome to Emporia Online Store</h1>
+            <form class="banner-search" action="search">
+                <input type="text" name="query" placeholder="Search for products...">
+                <button type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Category Links -->
+    <p class="category">Shop by Category:</p>
+    <div class="links">
+        <a href="#">🏠 Houses</a>
+        <a href="#">📱 Electronics</a>
+        <a href="#">🚗 Vehicles</a>
+        <a href="#">👕 Clothes</a>
+    </div>
+
+    <!-- Featured Products -->
+    <div class="products-section">
+        <h2 style="text-align:center;">Featured Products</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="images/phone.jpg" alt="Product 1">
+                <h4>Smartphone</h4>
+                <p>$299</p>
+            </div>
+            <div class="product-card">
+                <img src="images/jacket.jpg" alt="Product 2">
+                <h4>Winter Jacket</h4>
+                <p>$79</p>
+            </div>
+            <div class="product-card">
+                <img src="images/car.jpg" alt="Product 3">
+                <h4>Used Car</h4>
+                <p>$5,200</p>
+            </div>
+            <div class="product-card">
+                <img src="images/house.jpg" alt="Product 4">
+                <h4>Modern House</h4>
+                <p>$120,000</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="newsletter">
+        <h3>Subscribe to our newsletter</h3>
+        <p>Stay updated on the latest offers and new products.</p>
+        <form>
+            <input type="email" placeholder="Enter your email">
+            <button type="submit">Subscribe</button>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Emporia Online Store. All rights reserved.</p>
+        <p>
+            <a href="#">Privacy Policy</a> |
+            <a href="#">Terms of Service</a> |
+            <a href="#">Contact</a>
+        </p>
+    </footer>
+    <!-- Floating Sidebar -->
+    <div class="floating-sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <strong>Need Help?</strong>
+            <button onclick="toggleSidebar()">✖</button>
+        </div>
+        <p>🎁 <strong>Offer:</strong> Get 10% off on your first order!</p>
+        <p>💬 <a href="#">Chat with Support</a></p>
+    </div>
+
+    <!-- Floating Toggle Button -->
+    <div class="floating-button" id="floatingBtn" onclick="toggleSidebar()">
+        💬
+    </div>
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById("sidebar");
+            const button = document.getElementById("floatingBtn");
+            if (sidebar.style.display === "block") {
+                sidebar.style.display = "none";
+                button.style.display = "block";
+            } else {
+                sidebar.style.display = "block";
+                button.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
